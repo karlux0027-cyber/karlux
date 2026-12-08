@@ -3,9 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KarLux | AI phone answering for professionals</title>
-<meta name="description" content="KarLux sets up and runs AI phone receptionists for real estate agents and other small professional practices.">
-<link rel="stylesheet" href="style.css">
+<title>KarLux | AI receptionist for real estate agents</title>
+<meta name="description" content="An AI receptionist for real estate agents. Answers the calls you miss, takes messages and books showings on your calendar. $100 a month.">
+<meta property="og:title" content="Never miss another call.">
+<meta property="og:description" content="An AI receptionist for real estate agents. Call the demo line: 760-573-2535.">
+<style>
+/* VOICE: plain, direct, one agent talking to another busy professional
+   IDEA: the call summary an agent gets on their phone after a missed call
+   PICTURE: a sample call summary card, large, beside the headline
+   COLOUR and TYPE: KarLux blue #0f5c8c on white, deep navy at night; system sans
+   LAYOUT: hero with demo number + card, what it does, 3 steps, price, alerts, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a24);--band:light-dark(#eef5fa,#10242f);--card:light-dark(#ffffff,#132a37);
+--ink:light-dark(#16202b,#eef3f7);--muted:light-dark(#55626f,#a9b8c4);--line:light-dark(#dde3e9,#24404f);
+--accent:light-dark(#0f5c8c,#5fb3e8);--on:light-dark(#ffffff,#06141c);--hot:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:16px;padding-bottom:16px}
+.brand{font-weight:700;font-size:22px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{text-decoration:none;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:56px 0 48px}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:20px;color:var(--muted);margin:0 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border-radius:10px;padding:15px 24px;font-size:18px;font-weight:700;text-decoration:none;min-height:44px}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:13px 22px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.num{white-space:nowrap}
+.small{font-size:15px;color:var(--muted)}
+.hint{margin:14px 0 0}
+/* sample call summary card */
+.phone{background:var(--band);border-radius:28px;padding:28px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 12px 30px rgba(6,20,28,.12)}
+.note .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin-bottom:10px}
+.note .top b{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--hot);border:1px solid var(--hot);border-radius:999px;padding:1px 10px;margin-bottom:12px}
+.note dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:16px}
+.note dt{color:var(--muted)}
+.note dd{margin:0}
+.booked{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--band);font-size:15px}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
+.band{background:var(--band);padding:clamp(36px,5vw,64px) 0}
+.sec{padding:clamp(36px,5vw,64px) 0}
+.list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.list b{display:block;font-size:18px;margin-bottom:2px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on);font-weight:700;margin-bottom:10px}
+.price{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.amt{font-size:clamp(40px,7vw,56px);font-weight:800;line-height:1;white-space:nowrap}
+.amt span{font-size:20px;font-weight:600;color:var(--muted)}
+.price p{margin:10px 0 0}
+.text p{max-width:46em}
+footer.site{border-top:1px solid var(--line);padding:24px 0 40px;font-size:15px;color:var(--muted)}
+footer.site a{margin-right:16px}
+@media(max-width:760px){
+.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:36px}
+.list,.steps{grid-template-columns:minmax(0,1fr)}
+.price{grid-template-columns:minmax(0,1fr)}
+.phone{padding:18px;border-radius:22px}
+}
+@media(prefers-reduced-motion:no-preference){.note{animation:rise .6s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+</style>
 </head>
 <body>
 <header class="site">
@@ -19,30 +86,82 @@
 </div>
 </header>
 
-<main class="wrap">
-<h1>Every call answered, every message delivered.</h1>
-<p class="lead">KarLux sets up and runs AI phone receptionists for real estate agents and other small professional practices.</p>
-
-<div class="card">
-<h2 style="margin-top:0">What the receptionist does</h2>
-<ul>
-<li>Answers calls you can't take, in your business's name.</li>
-<li>Takes a message: the caller's name, callback number and reason for calling.</li>
-<li>Books appointments on your calendar when a caller asks for one.</li>
-<li>Sends you a summary of each call so you can call back quickly.</li>
-</ul>
+<main>
+<section class="wrap hero">
+<div>
+<h1>Never miss another call.</h1>
+<p class="lead">An AI receptionist for real estate agents. It answers when you can't, talks the way you want, takes the message and books showings on your calendar.</p>
+<div class="ctas">
+<a class="btn" href="tel:+17605732535">Call the demo: <span class="num">760-573-2535</span></a>
+<a class="btn ghost" href="https://buy.stripe.com/00w5kEf9Zavn5g9brh87K00">Start for $100/month</a>
+</div>
+<p class="small hint">The demo line answers for Dana Reyes, a sample agent. Ask about a home or book a showing.</p>
 </div>
 
-<h2>Get started</h2>
-<p>Sign up as a client and we will email you a short list of what we need to set up your receptionist.</p>
-<p><a class="btn" href="signup.html">Sign up</a></p>
+<div class="phone" aria-label="Sample call summary">
+<div class="note">
+<div class="top"><b>KarLux call summary</b><span>2:14 PM</span></div>
+<span class="tag">Urgent</span>
+<dl>
+<dt>Caller</dt><dd>Maria Lopez</dd>
+<dt>Callback</dt><dd class="num">(555) 014-2290</dd>
+<dt>Wants</dt><dd>To see the 3-bedroom on Palm Ave this weekend. Pre-approved.</dd>
+</dl>
+<div class="booked">Booked: showing Saturday at 11:00 AM, on your calendar.</div>
+</div>
+<p class="cap">Sample summary, not a real caller.</p>
+</div>
+</section>
 
+<section class="band">
+<div class="wrap">
+<h2>What it does</h2>
+<ul class="list">
+<li><b>Answers every call you miss</b>Day or night, in your name.</li>
+<li><b>Talks your way</b>Your greeting, your tone, what to say and what not to.</li>
+<li><b>Takes the message</b>Name, callback number and what they want.</li>
+<li><b>Books on your calendar</b>Showings and appointments, while you're busy.</li>
+<li><b>Sends you a summary</b>Every call, so you can call back fast.</li>
+<li><b>Flags what's urgent</b>You know which calls need you now and which can wait.</li>
+</ul>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li>Sign up and tell me how you want your calls handled.</li>
+<li>I set up your receptionist and give you its number.</li>
+<li>Forward the calls you can't take to that number. Every caller gets answered.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="price">
+<div class="wrap">
+<div class="price">
+<div>
+<div class="amt">$100 <span>a month</span></div>
+<p>Founding price for the first 10 agents.</p>
+<p class="small">After you pay, fill in the <a href="signup.html">setup form</a> so I can build your receptionist.</p>
+</div>
+<a class="btn" href="https://buy.stripe.com/00w5kEf9Zavn5g9brh87K00">Start for $100/month</a>
+</div>
+</div>
+</section>
+
+<section class="sec text">
+<div class="wrap">
 <h2>KarLux Call Alerts</h2>
 <p>Clients can choose to receive a text message each time the receptionist takes a call or message for them. Text alerts are optional. Texts go only to clients who have signed up for them, and you can stop them at any time by replying STOP.</p>
 
-<h2>Contact</h2>
+<h2 style="margin-top:36px">Contact</h2>
 <p>KarLux is operated by Karl Detlefsen.<br>
-Email: <a href="mailto:karl@karlux.ai">karl@karlux.ai</a></p>
+Email: <a href="mailto:karl@karluxmedia.com">karl@karluxmedia.com</a><br>
+Demo line: <a class="num" href="tel:+17605732535">760-573-2535</a></p>
+</div>
+</section>
 </main>
 
 <footer class="site">
