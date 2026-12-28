@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short videos for shops | KarLuX Media</title>
+<meta name="description" content="Short product videos for boutiques and Etsy shops, made from your photos. 5 videos for $125, or one for $35.">
+<meta property="og:title" content="Your product photo, turned into a short video">
+<meta property="og:description" content="For boutiques and Etsy shops. 5 videos for $125, or one for $35.">
+<meta property="og:image" content="https://karlux.ai/shop-videos/serum.jpg">
+<link rel="icon" href="../media/logo.png">
+<style>
+:root{color-scheme:dark;--bg:#0d0d11;--card:#17171d;--ink:#fff;--muted:#b4b4c6;--yellow:#ffe600;--line:#2a2a33}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--yellow)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:14px}
+header img{width:40px;height:40px;border-radius:50%}
+header b{font-size:20px;margin-right:auto}
+header a{display:inline-block;padding:10px 0}
+h1{font-size:clamp(34px,5.6vw,54px);line-height:1.06;margin:0 0 16px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 10px;font-weight:900;text-wrap:balance}
+p{margin:0 0 16px}
+.muted{color:var(--muted)}
+.lead{font-size:20px;color:var(--muted);margin-bottom:24px}
+.btn{display:inline-block;background:var(--yellow);color:#0d0d11;border-radius:999px;padding:14px 28px;font-size:18px;font-weight:800;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:48px}
+.hero .muted{margin:14px 0 0;font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0}
+video,.pair img{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;object-fit:cover;background:#000}
+figcaption{margin-top:8px;font-size:15px;color:var(--muted)}
+section{padding-block:clamp(40px,6vw,68px)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:center}
+.price{background:var(--yellow);color:#0d0d11}
+.offers{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;margin-top:22px}
+.offers div+div{border-left:2px solid #0d0d11;padding-left:40px}
+.amt{font-size:clamp(56px,10vw,96px);line-height:1;font-weight:900;margin:0}
+.small .amt{font-size:clamp(44px,7vw,64px)}
+.offers b{font-size:20px}
+.offers p{margin:6px 0 18px}
+.price .btn{background:#0d0d11;color:#fff}
+.price .btn.line{background:none;color:#0d0d11;box-shadow:inset 0 0 0 2px #0d0d11}
+.price :focus-visible{outline-color:#0d0d11}
+ol,ul{margin:16px 0 0;padding-left:24px}
+li{margin:10px 0;padding-left:6px}
+li::marker{color:var(--yellow);font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about{border-top:1px solid var(--line)}
+.end{text-align:center;border-top:1px solid var(--line)}
+.end p{margin:16px 0 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--muted)}
+@media(max-width:720px){
+.hero,.offers,.two{grid-template-columns:minmax(0,1fr);gap:32px}
+.hero{padding-block:32px}
+.offers div+div{border-left:0;border-top:2px solid #0d0d11;padding:28px 0 0}
+.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.intro{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="../media/logo.png" alt=""><b>KarLuX Media</b><a href="#prices">Prices</a></div></header>
+<main>
+<div class="wrap hero">
+<div>
+<h1>Your product photo, turned into a short video.</h1>
+<p class="lead">For boutiques and Etsy shops. Send me photos of the pieces you want to show off, and I'll send back videos ready to post.</p>
+<a class="btn" href="mailto:karl@karlux.ai?subject=5%20videos%20for%20my%20shop&amp;body=Shop%20name%3A%0AShop%20link%3A%0A%0A(Attach%20photos%20of%20the%205%20pieces%20you%20want%20to%20feature.)">Get 5 videos for $125</a>
+<p class="muted">Or try one for $35.</p>
+</div>
+<div class="pair">
+<figure><img src="serum-photo.jpg" alt="Still photo of a small amber dropper bottle on a marble counter"><figcaption>The photo</figcaption></figure>
+<figure><video id="v0" src="serum.mp4" poster="serum.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Video made from the photo: a hand reaches in and picks up the bottle"></video><figcaption>The video (demo brand)</figcaption></figure>
+</div>
+</div>
+
+<div class="price" id="prices"><section class="wrap">
+<h2>Prices</h2>
+<div class="offers">
+<div><p class="amt">$125</p><b>5 short videos</b><p>That's $25 each. Pick the five pieces you want to show off.</p>
+<a class="btn" href="mailto:karl@karlux.ai?subject=5%20videos%20for%20my%20shop&amp;body=Shop%20name%3A%0AShop%20link%3A%0A%0A(Attach%20photos%20of%20the%205%20pieces%20you%20want%20to%20feature.)">Order 5 videos</a></div>
+<div class="small"><p class="amt">$35</p><b>1 short video</b><p>A good way to try it out.</p>
+<a class="btn line" href="mailto:karl@karlux.ai?subject=One%20video%20for%20my%20shop&amp;body=Shop%20name%3A%0AShop%20link%3A%0A%0A(Attach%20a%20photo%20of%20the%20piece%20you%20want%20to%20feature.)">Order 1 video</a></div>
+</div>
+</section></div>
+
+<section class="wrap">
+<div class="vids">
+<div class="intro"><h2>More samples</h2>
+<p class="muted">I made these for demo brands, not for customers. Press play, and turn the sound on if you like.</p></div>
+<figure><video src="blender.mp4" poster="blender.jpg" controls muted loop playsinline preload="none" aria-label="Sample video: a portable blender filled with fruit, then blending"></video><figcaption>Portable blender, cut from a longer ad</figcaption></figure>
+<figure><video src="magnet.mp4" poster="magnet.jpg" controls muted loop playsinline preload="none" aria-label="Sample video: a round magnetic phone mount turning in the light"></video><figcaption>Phone mount</figcaption></figure>
+</div>
+</section>
+
+<div class="wrap two" style="padding-bottom:clamp(40px,6vw,68px)">
+<div>
+<h2>How it works</h2>
+<ol>
+<li>Email me your shop link and a clear photo of each piece.</li>
+<li>I turn each photo into a video about 6 to 8 seconds long.</li>
+<li>You get the files by email, with no watermark. Post them wherever you sell.</li>
+</ol>
+</div>
+<div>
+<h2>Good to know</h2>
+<ul>
+<li>The videos are tall, made for Reels, TikTok and Facebook. You can use them on your website too.</li>
+<li>They're short enough for an Etsy listing. Etsy plays listing videos without sound.</li>
+<li>I make the motion with AI, starting from your real photo.</li>
+</ul>
+</div>
+</div>
+
+<section class="wrap about">
+<div><h2>Hi, I'm Karl.</h2>
+<p class="muted" style="margin:0">KarLuX Media is just me. When you email, I'm the one who answers, and I'm the one who makes your videos.</p></div>
+</section>
+
+<section class="wrap end">
+<h2>Which piece should we start with?</h2>
+<p><a class="btn" href="mailto:karl@karlux.ai?subject=Videos%20for%20my%20shop&amp;body=Shop%20name%3A%0AShop%20link%3A%0A%0A(Attach%20photos%20of%20the%20pieces%20you%20want%20to%20feature.)">Email Karl</a></p>
+<p class="muted">karl@karlux.ai, or message me on <a href="https://www.instagram.com/karluxmedia">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61596051870930">Facebook</a></p>
+</section>
+</main>
+<footer><div class="wrap">KarLuX Media · PO Box 62, Hackensack, MN 56452 · <a href="/privacy.html">Privacy</a></div></footer>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var v = document.getElementById('v0');
+  v.autoplay = false; v.pause();
+}
+</script>
+</body>
+</html>
